@@ -1,0 +1,188 @@
+/* Personalización del panel de rutas en español */
+
+/* Panel de instrucciones */
+.leaflet-routing-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  padding: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.leaflet-routing-container h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #1f2937;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 8px;
+}
+
+/* Resumen de la ruta */
+.leaflet-routing-container h2 {
+  font-size: 14px;
+  color: #4b5563;
+  margin: 8px 0;
+}
+
+/* Lista de instrucciones */
+.leaflet-routing-alternatives-container {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.leaflet-routing-alt {
+  padding: 8px;
+  border-radius: 4px;
+  background: #f9fafb;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.leaflet-routing-alt:hover {
+  background: #e5e7eb;
+}
+
+.leaflet-routing-alt-minimized {
+  background: #dbeafe;
+}
+
+/* Instrucciones individuales */
+.leaflet-routing-alt table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaflet-routing-alt td {
+  padding: 6px 4px;
+  font-size: 13px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.leaflet-routing-alt td:first-child {
+  width: 30px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.leaflet-routing-alt tr:last-child td {
+  border-bottom: none;
+}
+
+/* Iconos de dirección */
+.leaflet-routing-icon {
+  font-size: 18px;
+}
+
+/* Distancia y tiempo */
+.leaflet-routing-alt-minimized h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #1e40af;
+}
+
+/* Botón de colapsar */
+.leaflet-routing-collapse-btn {
+  float: right;
+  cursor: pointer;
+  padding: 4px 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  font-size: 12px;
+  user-select: none;
+}
+
+.leaflet-routing-collapse-btn:hover {
+  background: #d1d5db;
+}
+
+/* Traducciones personalizadas mediante pseudo-elementos */
+.leaflet-routing-container::before {
+  content: '';
+  display: block;
+}
+
+/* Mejorar el scroll del panel */
+.leaflet-routing-alternatives-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.leaflet-routing-alternatives-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.leaflet-routing-alternatives-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.leaflet-routing-alternatives-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ✅ NUEVO: Estilos para popups de MURALES */
+.popup-mural-container .leaflet-popup-content-wrapper {
+  padding: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+}
+
+.popup-mural-container .leaflet-popup-content {
+  margin: 0 !important;
+  width: 320px !important;
+  max-width: 90vw !important;
+}
+
+.popup-mural-container .leaflet-popup-tip-container {
+  display: none;
+}
+
+.popup-mural button {
+  transition: all 0.2s ease;
+}
+
+.popup-mural button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.popup-mural button:active {
+  transform: translateY(0);
+}
+
+/* Scroll suave para descripción */
+.popup-mural > div > div::-webkit-scrollbar {
+  width: 4px;
+}
+
+.popup-mural > div > div::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 2px;
+}
+
+.popup-mural > div > div::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+.popup-mural > div > div::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animación de carga para imágenes */
+.popup-mural img {
+  transition: opacity 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .leaflet-routing-container {
+    max-width: 90vw;
+  }
+  
+  .popup-mural-container .leaflet-popup-content {
+    width: 280px !important;
+  }
+}

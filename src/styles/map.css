@@ -1,0 +1,40 @@
+/* Contenedor principal del mapa */
+.map-container {
+  height: calc(100vh - 80px); /* Resta la altura del navbar */
+  width: 100%;
+  position: relative;
+  margin-top: 0; /* Asegurar que no hay margen superior */
+}
+
+/* Asegurar que el mapa ocupe todo el espacio disponible */
+.leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+  font-family: inherit !important;
+}
+
+/* Controles personalizados */
+.leaflet-control-container {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Panel de capas - posición corregida */
+.layers-panel {
+  position: absolute;
+  top: 90px; /* Debajo del navbar + margen */
+  left: 360px; /* Al lado del panel lateral */
+  z-index: 1000;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  min-width: 250px;
+  border: 1px solid #e0e0e0;
+  transition: left 0.3s ease;
+}
+
+/* Cuando el panel está cerrado */
+.side-panel.closed ~ .map-container .layers-panel {
+  left: 20px;
+}

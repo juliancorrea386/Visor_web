@@ -1,0 +1,54 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis version="3.40.4-Bratislava">
+  <identifier>ElementosLinealesCompilado_Implementacion</identifier>
+  <parentidentifier></parentidentifier>
+  <language>SPA</language>
+  <type>dataset</type>
+  <title>Infraestrucutrra lineal implementada en predios de referencia del Núcleo 5  de las Sabanas del Yarí</title>
+  <abstract>Infraestrucutrra lineal implementada en predios de referencia del Núcleo 5 de las Sabanas del Yarí, proyecto Amazonía Sostenible Para la Paz 
+
+</abstract>
+  <contact>
+    <name>Gheynner Lobatón Polo</name>
+    <organization>Corporación Paisajes Rurales</organization>
+    <position>Investigador SIG</position>
+    <voice></voice>
+    <fax></fax>
+    <email></email>
+    <role></role>
+  </contact>
+  <links/>
+  <dates>
+    <date type="Published" value="2020-11-16T00:00:00"/>
+  </dates>
+  <fees></fees>
+  <rights>Amazonía Sostenible Para la Paz, Corporación Paisajes Rurales - PNUD, 2020</rights>
+  <encoding></encoding>
+  <crs>
+    <spatialrefsys nativeFormat="Wkt">
+      <wkt></wkt>
+      <proj4></proj4>
+      <srsid>0</srsid>
+      <srid>0</srid>
+      <authid></authid>
+      <description></description>
+      <projectionacronym></projectionacronym>
+      <ellipsoidacronym></ellipsoidacronym>
+      <geographicflag>false</geographicflag>
+    </spatialrefsys>
+  </crs>
+  <extent>
+    <temporal>
+      <period>
+        <start>2020-11-16T05:00:00Z</start>
+        <end></end>
+      </period>
+    </temporal>
+    <temporal>
+      <period>
+        <start></start>
+        <end></end>
+      </period>
+    </temporal>
+  </extent>
+</qgis>

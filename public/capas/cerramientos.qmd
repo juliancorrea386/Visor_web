@@ -1,0 +1,55 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis version="3.40.4-Bratislava">
+  <identifier>CerramientosCompilado_Implementacion</identifier>
+  <parentidentifier></parentidentifier>
+  <language>SPA</language>
+  <type>dataset</type>
+  <title>Cerramientos de HMP Predios de Referencia Núcleo 5, Sabanas del Yarí</title>
+  <abstract>Cerramientos de Herramientas de Manejo del Paisaje en los Predios Piloto del Núcleo Veredal No. 5 de las Sabanas del Yarí.
+
+</abstract>
+  <contact>
+    <name>Gheynner Lobatón Polo</name>
+    <organization>Corporación Paisajes Rurales</organization>
+    <position>Investigador SIG</position>
+    <voice></voice>
+    <fax></fax>
+    <email></email>
+    <role></role>
+  </contact>
+  <links/>
+  <dates>
+    <date type="Published" value="2020-03-16T00:00:00"/>
+  </dates>
+  <fees></fees>
+  <rights>Corporación Paisajes Rurales - PNUD, 2020</rights>
+  <encoding></encoding>
+  <crs>
+    <spatialrefsys nativeFormat="Wkt">
+      <wkt></wkt>
+      <proj4></proj4>
+      <srsid>0</srsid>
+      <srid>0</srid>
+      <authid></authid>
+      <description></description>
+      <projectionacronym></projectionacronym>
+      <ellipsoidacronym></ellipsoidacronym>
+      <geographicflag>false</geographicflag>
+    </spatialrefsys>
+  </crs>
+  <extent>
+    <spatial maxx="-74.00720400000000154" miny="1.97146599999999994" minx="-74.17222700000000657" crs="EPSG:4326" dimensions="2" maxz="0" minz="0" maxy="2.05933900000000003"/>
+    <temporal>
+      <period>
+        <start>2020-03-16T05:00:00Z</start>
+        <end></end>
+      </period>
+    </temporal>
+    <temporal>
+      <period>
+        <start></start>
+        <end></end>
+      </period>
+    </temporal>
+  </extent>
+</qgis>
