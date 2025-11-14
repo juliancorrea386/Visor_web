@@ -261,3 +261,269 @@
 }
 
 
+/* Botones de acción en el mapa */
+.map-action-button {
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.map-action-button:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.map-action-button:active {
+  transform: translateY(0);
+}
+
+/* Control de mapa base */
+.map-base-control {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  overflow: hidden;
+}
+
+.base-btn {
+  padding: 10px 16px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  min-height: 44px;
+}
+
+.base-btn.active {
+  background: #2563eb;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  /* Controles de zoom de Leaflet más grandes */
+  .leaflet-control-zoom {
+    bottom: 90px !important;
+    right: 16px !important;
+  }
+
+  .leaflet-control-zoom a {
+    width: 40px !important;
+    height: 40px !important;
+    line-height: 38px !important;
+    font-size: 20px !important;
+  }
+
+  /* Botones de mapa base más compactos */
+  .map-base-control {
+    top: 16px;
+    right: 16px;
+    border-radius: 8px;
+  }
+
+  .base-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  .base-btn span {
+    display: none;
+  }
+
+  .base-btn::before {
+    content: '🗺️';
+    font-size: 18px;
+  }
+
+  .base-btn:last-child::before {
+    content: '🛰️';
+  }
+
+  /* Botones de acción stack vertical */
+  .map-buttons-container {
+    position: absolute;
+    bottom: 20px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 1000;
+  }
+
+  .map-action-button {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .map-action-button span {
+    display: none;
+  }
+
+  /* Popups más grandes */
+  .leaflet-popup-content-wrapper {
+    border-radius: 12px;
+  }
+
+  .leaflet-popup-content {
+    margin: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Popup de murales */
+  .popup-mural-container .leaflet-popup-content {
+    width: calc(100vw - 40px) !important;
+    max-width: 340px !important;
+  }
+
+  .popup-mural img {
+    height: 200px;
+  }
+
+  .popup-mural button {
+    padding: 12px;
+    font-size: 14px;
+    min-height: 48px;
+  }
+
+  /* Botones del carrusel más grandes */
+  .popup-mural button[onclick*="cambiarImagenMural"] {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 24px !important;
+  }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .leaflet-control-zoom {
+    bottom: 100px !important;
+  }
+
+  .map-action-button {
+    padding: 10px 16px;
+  }
+}
+
+/* Landscape mobile */
+@media (max-width: 896px) and (orientation: landscape) {
+  .side-panel {
+    width: 50%;
+    max-width: 400px;
+  }
+
+  .panel-content {
+    height: calc(100vh - 140px);
+  }
+
+  .map-action-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 768px) {
+  .map-action-button .button-label {
+    display: none;
+  }
+  
+  .map-action-button {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+  }
+  
+  .map-action-button span {
+    font-size: 24px !important;
+  }
+}
+/* Botones de control del mapa */
+.map-control-button {
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.map-control-button:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.map-control-button:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.map-control-button .button-icon {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-control-button .button-text {
+  display: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+}
+
+/* Desktop: botones expandidos con texto */
+@media (min-width: 769px) {
+  .map-control-button {
+    border-radius: 8px;
+    width: auto;
+    padding: 10px 16px;
+  }
+
+  .map-control-button .button-icon {
+    font-size: 20px;
+  }
+
+  .map-control-button .button-text {
+    display: inline;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 768px) {
+  .map-control-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .map-control-button .button-icon {
+    font-size: 22px;
+  }
+}

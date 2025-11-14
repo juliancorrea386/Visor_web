@@ -29,6 +29,8 @@ L.Icon.Default.mergeOptions({
 });
 
 // ✅ Botón Volver al Inicio
+// Solución con clases CSS
+
 function BotonVolverInicio() {
   const map = useMap();
 
@@ -43,26 +45,21 @@ function BotonVolverInicio() {
   return (
     <button
       onClick={volverInicio}
+      className="map-control-button"
       style={{
         position: "absolute",
-        bottom: "120px",
-        right: "10px",
-        zIndex: 2000,
-        background: "#ffffff",
-        border: "1px solid #ccc",
-        borderRadius: "6px",
-        padding: "8px 10px",
-        cursor: "pointer",
-        fontSize: "14px",
+        bottom: "20px",
+        right: "16px",
+        zIndex: 2000
       }}
       title="Volver a la vista inicial"
     >
-      🏠 Inicio
+      <span className="button-icon">🏠</span>
+      <span className="button-text">Inicio</span>
     </button>
   );
 }
 
-// ✅ Botón Mi Ubicación
 function BotonMiUbicacion({ onUbicacionEncontrada }) {
   const map = useMap();
 
@@ -76,7 +73,6 @@ function BotonMiUbicacion({ onUbicacionEncontrada }) {
         .bindPopup("<b>Estás aquí</b>")
         .openPopup();
       
-      // Notificar al componente padre
       if (onUbicacionEncontrada) {
         onUbicacionEncontrada(e.latlng);
       }
@@ -90,20 +86,17 @@ function BotonMiUbicacion({ onUbicacionEncontrada }) {
   return (
     <button
       onClick={localizar}
+      className="map-control-button"
       style={{
         position: "absolute",
-        bottom: "70px",
-        right: "10px",
-        zIndex: 2000,
-        background: "#ffffff",
-        border: "1px solid #ccc",
-        borderRadius: "6px",
-        padding: "8px 10px",
-        cursor: "pointer",
-        fontSize: "14px",
+        bottom: "80px",
+        right: "16px",
+        zIndex: 2000
       }}
+      title="Mi Ubicación"
     >
-      📍 Mi Ubicación
+      <span className="button-icon">📍</span>
+      <span className="button-text">Mi Ubicación</span>
     </button>
   );
 }
@@ -192,11 +185,6 @@ function ControladorRutas({ rutaActiva, onRutaCerrada }) {
       const distanciaKm = (summary.totalDistance / 1000).toFixed(2);
       const tiempoMin = Math.round(summary.totalTime / 60);
       
-      console.log('✅ Ruta encontrada:', {
-        distancia: distanciaKm + ' km',
-        tiempo: tiempoMin + ' min'
-      });
-
       setTimeout(() => {
         const summaryElement = document.querySelector('.leaflet-routing-container h3');
         if (summaryElement) {
