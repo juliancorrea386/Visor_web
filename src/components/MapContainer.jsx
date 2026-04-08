@@ -72,7 +72,7 @@ function BotonMiUbicacion({ onUbicacionEncontrada }) {
         .addTo(map)
         .bindPopup("<b>Estás aquí</b>")
         .openPopup();
-      
+
       if (onUbicacionEncontrada) {
         onUbicacionEncontrada(e.latlng);
       }
@@ -152,39 +152,39 @@ function ControladorRutas({ rutaActiva, onRutaCerrada }) {
       }),
       collapsible: true,
       collapseBtnClass: 'leaflet-routing-collapse-btn',
-      collapseBtn: function(itinerary) {
+      collapseBtn: function (itinerary) {
         const btn = L.DomUtil.create('span', itinerary.options.collapseBtnClass);
         L.DomEvent.on(btn, 'click', itinerary._toggle, itinerary);
         btn.innerHTML = '▼';
         return btn;
       },
       summaryTemplate: '<h3>Resumen de la ruta:</h3><p>{name}</p><p>Distancia: {distance}, Tiempo: {time}</p>',
-      createMarker: function(i, waypoint, n) {
+      createMarker: function (i, waypoint, n) {
         const marker = L.marker(waypoint.latLng, {
           draggable: false,
-          icon: i === 0 
+          icon: i === 0
             ? L.divIcon({
-                html: '<div style="background:#22c55e;width:30px;height:30px;border-radius:50%;border:3px solid white;display:flex;align-items:center;justify-content:center;font-size:16px;">📍</div>',
-                className: '',
-                iconSize: [30, 30]
-              })
+              html: '<div style="background:#22c55e;width:30px;height:30px;border-radius:50%;border:3px solid white;display:flex;align-items:center;justify-content:center;font-size:16px;">📍</div>',
+              className: '',
+              iconSize: [30, 30]
+            })
             : L.divIcon({
-                html: '<div style="background:#ef4444;width:30px;height:30px;border-radius:50%;border:3px solid white;display:flex;align-items:center;justify-content:center;font-size:16px;">🎯</div>',
-                className: '',
-                iconSize: [30, 30]
-              })
+              html: '<div style="background:#ef4444;width:30px;height:30px;border-radius:50%;border:3px solid white;display:flex;align-items:center;justify-content:center;font-size:16px;">🎯</div>',
+              className: '',
+              iconSize: [30, 30]
+            })
         });
         return marker;
       }
     }).addTo(map);
 
     // ✅ Eventos de ruta con mensajes en español
-    control.on('routesfound', function(e) {
+    control.on('routesfound', function (e) {
       const routes = e.routes;
       const summary = routes[0].summary;
       const distanciaKm = (summary.totalDistance / 1000).toFixed(2);
       const tiempoMin = Math.round(summary.totalTime / 60);
-      
+
       setTimeout(() => {
         const summaryElement = document.querySelector('.leaflet-routing-container h3');
         if (summaryElement) {
@@ -193,7 +193,7 @@ function ControladorRutas({ rutaActiva, onRutaCerrada }) {
       }, 100);
     });
 
-    control.on('routingerror', function(e) {
+    control.on('routingerror', function (e) {
       console.error('❌ Error al calcular ruta:', e);
       alert('⚠️ No se pudo calcular la ruta.\n\nPosibles causas:\n• La zona no está bien mapeada en OpenStreetMap\n• No hay caminos disponibles\n• El destino está muy lejos');
       if (onRutaCerrada) onRutaCerrada();
@@ -286,27 +286,27 @@ export default function MapView() {
     if (!window.muralImageIndex) {
       window.muralImageIndex = {};
     }
-    
+
     window.cambiarImagenMural = (idUnico, imagenes, direccion) => {
-      
+
       if (!window.muralImageIndex[idUnico]) {
         window.muralImageIndex[idUnico] = 0;
       }
-      
+
       window.muralImageIndex[idUnico] += direccion;
-      
+
       // Circular: si llegamos al final, volvemos al inicio
       if (window.muralImageIndex[idUnico] < 0) {
         window.muralImageIndex[idUnico] = imagenes.length - 1;
       } else if (window.muralImageIndex[idUnico] >= imagenes.length) {
         window.muralImageIndex[idUnico] = 0;
       }
-      
+
       const nuevoIndice = window.muralImageIndex[idUnico];
-      
+
       const imgElement = document.getElementById(`${idUnico}-img`);
       const counterElement = document.getElementById(`${idUnico}-counter`);
-      
+
       if (imgElement) {
         imgElement.style.opacity = '0';
         setTimeout(() => {
@@ -316,14 +316,14 @@ export default function MapView() {
       } else {
         console.warn('⚠️ No se encontró elemento de imagen:', `${idUnico}-img`);
       }
-      
+
       if (counterElement) {
         counterElement.textContent = nuevoIndice + 1;
       } else {
         console.warn('⚠️ No se encontró contador:', `${idUnico}-counter`);
       }
     };
-    
+
     return () => {
       delete window.cambiarImagenMural;
       delete window.muralImageIndex;
@@ -341,10 +341,10 @@ export default function MapView() {
       }).addTo(map);
 
       // ✅ Detectar si es un MURAL para usar popup especial
-      const esMural = capaConfig.id === 'murales' || 
-                      capaConfig.nombre?.toLowerCase().includes('mural') ||
-                      punto.properties?.Nom_obra || 
-                      punto.properties?.img1;
+      const esMural = capaConfig.id === 'murales' ||
+        capaConfig.nombre?.toLowerCase().includes('mural') ||
+        punto.properties?.Nom_obra ||
+        punto.properties?.img1;
 
       let contenido;
       if (esMural) {
@@ -354,13 +354,13 @@ export default function MapView() {
         const props = punto.properties || {};
         contenido = `<div style="padding: 8px; max-width: 250px;">`;
         contenido += `<h4 style="margin: 0 0 8px 0; color: ${capaConfig.color}; border-bottom: 2px solid ${capaConfig.color}; padding-bottom: 4px;">${capaConfig.nombre}</h4>`;
-        
+
         Object.entries(props).forEach(([key, value]) => {
           if (value && key !== 'iconUrl') {
             contenido += `<p style="margin: 4px 0; font-size: 13px;"><strong>${key}:</strong> ${value}</p>`;
           }
         });
-        
+
         if (ubicacionUsuario) {
           contenido += `
             <button 
@@ -381,7 +381,7 @@ export default function MapView() {
             </button>
           `;
         }
-        
+
         contenido += `</div>`;
       }
 
@@ -437,20 +437,67 @@ export default function MapView() {
     const iconUrl = feature.properties?.iconUrl;
 
     if (iconUrl) {
-      return L.icon({
-        iconUrl,
-        iconSize: [32, 32],
-        iconAnchor: [16, 32],
-        popupAnchor: [0, -32],
-        className: "custom-point-icon"
+      return L.divIcon({
+        html: `
+        <div style="
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          border: 3px solid ${capaConfig.color};
+          box-shadow: 0 3px 10px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.2);
+          overflow: hidden;
+          background: #f0f0f0;
+          position: relative;
+        ">
+          <img 
+            src="${iconUrl}" 
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+              display: block;
+              image-rendering: -webkit-optimize-contrast;
+            "
+            onerror="
+              this.style.display='none';
+              this.parentElement.style.background='${capaConfig.color}';
+              this.parentElement.innerHTML='<span style=&quot;font-size:18px;display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:white;&quot;>📍</span>';
+            "
+          />
+        </div>
+        <div style="
+          width: 0;
+          height: 0;
+          border-left: 6px solid transparent;
+          border-right: 6px solid transparent;
+          border-top: 8px solid ${capaConfig.color};
+          margin: 0 auto;
+          filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        "></div>
+      `,
+        iconSize: [40, 48],
+        iconAnchor: [20, 48],
+        popupAnchor: [0, -52],
+        className: ""
       });
     }
 
+    // Punto genérico sin imagen
     return L.divIcon({
-      html: `<div style="background:${capaConfig.color}; width:20px; height:20px; border-radius:50%; border:2px solid white;"></div>`,
-      iconSize: [20, 20],
-      iconAnchor: [10, 10],
-      className: "default-point-icon"
+      html: `
+      <div style="
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: ${capaConfig.color};
+        border: 2.5px solid white;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      "></div>
+    `,
+      iconSize: [18, 18],
+      iconAnchor: [9, 9],
+      className: ""
     });
   };
 
@@ -460,7 +507,7 @@ export default function MapView() {
     const nombre = props.Nom_obra || props.Nombre || "Mural sin nombre";
     const autor = props.Autor || "Autor desconocido";
     const descripcion = props.Descrip || props.Descripcion || "";
-    
+
     // Obtener imágenes
     const imagenes = [];
     if (props.img1) imagenes.push(props.img1);
@@ -468,9 +515,9 @@ export default function MapView() {
     if (props.img3) imagenes.push(props.img3);
     if (props.Foto1) imagenes.push(props.Foto1);
     if (props.Foto2) imagenes.push(props.Foto2);
-    
+
     const idUnico = `mural-${punto.capaId}-${punto.featureIndex}`;
-    
+
     let contenido = `
       <div class="popup-mural" style="padding: 0; width: 320px; max-width: 90vw;">
         <!-- Header con color de la capa -->
@@ -489,7 +536,7 @@ export default function MapView() {
           </div>
         </div>
     `;
-    
+
     // Galería de imágenes (CORREGIDA)
     if (imagenes.length > 0) {
       contenido += `
@@ -572,7 +619,7 @@ export default function MapView() {
         </div>
       `;
     }
-    
+
     // Descripción
     contenido += `
       <div style="padding: 12px 16px;">
@@ -588,7 +635,7 @@ export default function MapView() {
           ${descripcion.substring(0, 400)}${descripcion.length > 400 ? '...' : ''}
         </div>
     `;
-    
+
     // Botones de acción
     if (ubicacionUsuario) {
       contenido += `
@@ -611,7 +658,7 @@ export default function MapView() {
         </button>
       `;
     }
-    
+
     contenido += `
         <button 
           onclick="window.verDetalleCompletoDonMural_${punto.featureIndex}()"
@@ -631,14 +678,14 @@ export default function MapView() {
       </div>
     </div>
     `;
-    
+
     // Guardar función para ver detalle completo
     setTimeout(() => {
       window[`verDetalleCompletoDonMural_${punto.featureIndex}`] = () => {
         alert(`${nombre}\n\nPor: ${autor}\n\n${descripcion}`);
       };
     }, 100);
-    
+
     return contenido;
   };
 
@@ -648,7 +695,7 @@ export default function MapView() {
     const props = feature.properties;
     let contenido = `<div style="padding: 8px; max-width: 250px;">`;
     contenido += `<h4 style="margin: 0 0 8px 0; color: ${capaConfig.color}; border-bottom: 2px solid ${capaConfig.color}; padding-bottom: 4px;">${capaConfig.nombre}</h4>`;
-    
+
     Object.entries(props).forEach(([key, value]) => {
       if (value && key !== 'iconUrl' && key !== 'img1' && key !== 'img2' && key !== 'img3' && key !== 'Foto1' && key !== 'Foto2' && key !== 'Foto3') {
         contenido += `<p style="margin: 4px 0; font-size: 13px;"><strong>${key}:</strong> ${value}</p>`;
@@ -658,7 +705,7 @@ export default function MapView() {
     // ✅ Botón "Cómo llegar" para polígonos/líneas también
     if (ubicacionUsuario && feature.geometry) {
       let destLat, destLng;
-      
+
       if (feature.geometry.type === 'Point') {
         destLat = feature.geometry.coordinates[1];
         destLng = feature.geometry.coordinates[0];
@@ -688,7 +735,7 @@ export default function MapView() {
         </button>
       `;
     }
-    
+
     contenido += `</div>`;
 
     layer.bindPopup(contenido);
@@ -746,16 +793,16 @@ export default function MapView() {
       }
 
       const geom = resultado.feature.geometry;
-      
+
       if (geom.type === "Point") {
         const [lon, lat] = geom.coordinates;
         map.setView([lat, lon], 18);
-      } 
+      }
       else {
         const layer = L.geoJSON(resultado.feature);
         const bounds = layer.getBounds();
         if (bounds.isValid()) {
-          map.fitBounds(bounds, { 
+          map.fitBounds(bounds, {
             padding: [50, 50],
             maxZoom: 16
           });
@@ -817,7 +864,7 @@ export default function MapView() {
         setModoTransporte={setModoTransporte}
         cerrarRuta={cerrarRuta}
       />
-      
+
       <div className="map-base-control">
         <button className={`base-btn ${mapaBase === "mapa" ? "active" : ""}`} onClick={() => setMapaBase("mapa")}>Mapa</button>
         <button className={`base-btn ${mapaBase === "satelite" ? "active" : ""}`} onClick={() => setMapaBase("satelite")}>Satélite</button>
@@ -838,7 +885,7 @@ export default function MapView() {
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
             <strong>🧭 Ruta activa</strong>
-            <button 
+            <button
               onClick={cerrarRuta}
               style={{
                 background: "none",
@@ -866,10 +913,10 @@ export default function MapView() {
       >
         <BotonVolverInicio />
         <BotonMiUbicacion onUbicacionEncontrada={setUbicacionUsuario} />
-        
+
         {/* ✅ Controlador de rutas */}
-        <ControladorRutas 
-          rutaActiva={rutaActiva} 
+        <ControladorRutas
+          rutaActiva={rutaActiva}
           onRutaCerrada={cerrarRuta}
         />
 
