@@ -1,4 +1,8 @@
-/* Panel Lateral Principal */
+/* ============================================
+   PANEL LATERAL - ESTILOS PRINCIPALES
+   ============================================ */
+
+/* Panel lateral */
 .side-panel {
   position: fixed;
   left: 0;
@@ -6,44 +10,53 @@
   height: 100vh;
   width: 350px;
   background: white;
-  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.12);
   z-index: 999;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
   border-right: 3px solid #2d5016;
-}
-
-.side-panel.closed {
-  transform: translateX(-100%);
 }
 
 .side-panel.open {
   transform: translateX(0);
 }
 
-/* Botón de toggle mejorado */
+.side-panel.closed {
+  transform: translateX(-100%);
+}
+
+/* ============================================
+   BOTÓN TOGGLE - CORREGIDO
+   El botón vive FUERA del panel en el DOM
+   y se posiciona de forma absoluta
+   ============================================ */
 .panel-toggle {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
+  /* Cuando el panel está ABIERTO: justo al borde derecho del panel */
+  left: 350px;
+  z-index: 1001; /* Por encima del panel */
   background: #2d5016;
   color: white;
   border: none;
-  width: 25px;
-  height: 60px;
+  width: 24px;
+  height: 56px;
   border-radius: 0 8px 8px 0;
   cursor: pointer;
-  z-index: 1000;
-  transition: left 0.3s ease, background-color 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.2);
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s, width 0.2s;
+  padding: 0;
+  line-height: 1;
 }
 
-.side-panel.closed + .panel-toggle {
+/* Cuando el panel está CERRADO: en el borde izquierdo de la pantalla */
+.panel-toggle:not(.open) {
   left: 0;
 }
 
@@ -52,63 +65,66 @@
   width: 28px;
 }
 
-/* Para móviles */
-@media (max-width: 768px) {
-  .panel-toggle {
-    left: 300px !important;
-  }
-  
-  .side-panel.closed + .panel-toggle {
-    left: 0 !important;
-  }
+.panel-toggle:active {
+  background: #1e3a0f;
 }
 
-/* Header del Panel */
+/* ============================================
+   HEADER DEL PANEL
+   ============================================ */
 .panel-header {
   background: linear-gradient(135deg, #2d5016 0%, #3a6620 100%);
   color: white;
-  padding: 1.5rem;
+  padding: 1.2rem 1.5rem;
   text-align: center;
+  flex-shrink: 0;
 }
 
 .panel-header h2 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .panel-header p {
-  margin: 0.5rem 0 0 0;
-  opacity: 0.9;
-  font-size: 0.9rem;
+  margin: 0.4rem 0 0 0;
+  opacity: 0.85;
+  font-size: 0.82rem;
 }
 
-/* Tabs de Navegación */
+/* ============================================
+   TABS
+   ============================================ */
 .panel-tabs {
   display: flex;
   background: #f8f9fa;
   border-bottom: 1px solid #e9ecef;
-  padding: 0.5rem;
+  padding: 0.4rem;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .tab-btn {
   flex: 1;
-  padding: 0.8rem 0.5rem;
+  padding: 0.7rem 0.4rem;
   border: none;
   background: transparent;
   cursor: pointer;
   border-radius: 6px;
-  font-size: 0.8rem;
-  transition: all 0.3s ease;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
+  color: #555;
 }
 
 .tab-btn:hover {
   background: #e9ecef;
+  color: #333;
 }
 
 .tab-btn.active {
@@ -116,7 +132,9 @@
   color: white;
 }
 
-/* Contenido del Panel */
+/* ============================================
+   CONTENIDO DEL PANEL
+   ============================================ */
 .panel-content {
   flex: 1;
   overflow-y: auto;
@@ -133,320 +151,121 @@
 }
 
 .section h3 {
-  margin: 0 0 1rem 0;
-  font-size: 1rem;
+  margin: 0 0 0.75rem 0;
+  font-size: 0.95rem;
   color: #2d5016;
   border-bottom: 2px solid #e9ecef;
   padding-bottom: 0.5rem;
+  font-weight: 600;
 }
 
-.section h4 {
-  margin: 1rem 0 0.5rem 0;
-  font-size: 0.9rem;
-  color: #495057;
-}
-
-/* Lista de Capas */
+/* ============================================
+   LISTA DE CAPAS
+   ============================================ */
 .layers-list {
-  max-height: 200px;
+  max-height: 240px;
   overflow-y: auto;
 }
 
 .layer-item {
-  margin-bottom: 0.5rem;
+  margin-bottom: 2px;
 }
 
 .layer-checkbox {
   display: flex;
   align-items: center;
   cursor: pointer;
-  padding: 0.5rem;
-  border-radius: 5px;
-  transition: background-color 0.2s;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+  gap: 0;
 }
 
 .layer-checkbox:hover {
-  background-color: #f8f9fa;
+  background-color: #f0f7f0;
 }
 
 .layer-checkbox input {
-  margin-right: 0.75rem;
-  transform: scale(1.1);
+  margin-right: 0.7rem;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #2d5016;
+  flex-shrink: 0;
 }
 
 .layer-name {
   flex: 1;
-  font-weight: 500;
+  font-size: 0.875rem;
+  color: #333;
 }
 
-.layer-type {
-  font-size: 0.7rem;
-  background: #e9ecef;
-  padding: 0.2rem 0.5rem;
-  border-radius: 12px;
-  color: #6c757d;
+.layer-status {
+  font-size: 0.75rem;
+  margin-left: 4px;
 }
 
-/* Leyenda */
+/* ============================================
+   LEYENDA
+   ============================================ */
 .legend {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+.legend-item:hover {
+  background-color: #f8f9fa;
 }
 
 .legend-color {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 3px;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(0,0,0,0.15);
+  flex-shrink: 0;
 }
 
-/* Búsqueda */
-.search-box {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+.legend-item span {
+  font-size: 0.82rem;
+  color: #444;
 }
 
-.search-input {
-  flex: 1;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.search-btn {
-  padding: 0.75rem 1rem;
-  background: #2d5016;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.9rem;
-}
-
-.filter-select {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.search-results {
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.no-results {
-  text-align: center;
-  color: #6c757d;
-  font-style: italic;
-  padding: 2rem;
-}
-
-/* Herramientas de Análisis */
-.tool-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.tool-btn {
-  padding: 0.75rem;
-  background: #f8f9fa;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 0.8rem;
-}
-
-.tool-btn:hover {
-  background: #e9ecef;
-  border-color: #2d5016;
-}
-
-.input-group {
-  margin: 1rem 0;
-}
-
-.input-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: #495057;
-}
-
-.input-group input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.apply-btn {
-  width: 100%;
-  padding: 0.75rem;
-  background: #2d5016;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  margin-top: 0.5rem;
-}
-
-/* Rutas */
-.route-points {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.point-input label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-}
-
-.point-input input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.calculate-route-btn {
-  width: 100%;
-  padding: 1rem;
-  background: #e74c3c;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 1rem;
-  margin-bottom: 1rem;
-}
-
-.route-info {
-  background: #f8f9fa;
-  padding: 1rem;
-  border-radius: 6px;
-  border-left: 4px solid #2d5016;
-}
-
-/* Reportes */
-.report-options {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.report-btn {
-  padding: 0.75rem;
-  background: #f8f9fa;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-align: left;
-}
-
-.report-btn:hover {
-  background: #e9ecef;
-  border-color: #2d5016;
-}
-
-.user-section {
-  border-top: 1px solid #e9ecef;
-  padding-top: 1rem;
-}
-
-.user-info {
-  text-align: center;
-}
-
-.login-btn {
-  padding: 0.75rem 1.5rem;
-  background: #2d5016;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  margin-top: 0.5rem;
-}
-
-/* Scrollbar personalizado */
-.panel-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.panel-content::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-.panel-content::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 3px;
-}
-
-.panel-content::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .side-panel {
-    width: 300px;
-  }
-  
-  .panel-toggle {
-    left: 300px;
-  }
-  
-  .panel-tabs {
-    flex-direction: column;
-  }
-}
-
-/* En SidePanel.css */
-
-/* Estilos para búsqueda */
+/* ============================================
+   BÚSQUEDA
+   ============================================ */
 .search-box {
   position: relative;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 .search-input {
   width: 100%;
-  padding: 10px 35px 10px 15px;
+  padding: 0.7rem 2.2rem 0.7rem 0.75rem;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
-  font-size: 14px;
-  transition: border-color 0.3s ease;
+  font-size: 0.875rem;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #3388ff;
+  border-color: #2d5016;
 }
 
 .clear-search-btn {
   position: absolute;
-  right: 10px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
   background: #ccc;
@@ -460,6 +279,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  line-height: 1;
+  padding: 0;
 }
 
 .clear-search-btn:hover {
@@ -467,22 +288,29 @@
 }
 
 .search-filters {
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 .search-filters label {
   display: block;
   margin-bottom: 5px;
+  font-size: 0.82rem;
   font-weight: 500;
-  color: #333;
+  color: #444;
 }
 
 .filter-select {
   width: 100%;
-  padding: 8px 12px;
+  padding: 0.6rem 0.75rem;
   border: 2px solid #e0e0e0;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
+  background: white;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #2d5016;
 }
 
 .search-loading {
@@ -490,20 +318,22 @@
   padding: 10px;
   color: #666;
   font-style: italic;
+  font-size: 0.875rem;
 }
 
 .search-results {
-  max-height: 400px;
+  max-height: 380px;
   overflow-y: auto;
 }
 
 .results-count {
-  background: #e8f4ff;
-  padding: 8px 12px;
+  background: #e8f5e9;
+  padding: 7px 12px;
   border-radius: 6px;
   margin-bottom: 10px;
   font-weight: 500;
-  color: #3388ff;
+  font-size: 0.82rem;
+  color: #2d5016;
 }
 
 .no-results {
@@ -511,283 +341,222 @@
   padding: 20px;
   color: #666;
   font-style: italic;
+  font-size: 0.875rem;
 }
 
 .search-instructions {
-  background: #f8f9fa;
-  padding: 15px;
+  background: #f8fffe;
+  padding: 12px;
   border-radius: 6px;
-  border-left: 4px solid #3388ff;
+  border-left: 3px solid #2d5016;
+  font-size: 0.82rem;
+}
+
+.search-instructions p {
+  margin: 0 0 6px 0;
 }
 
 .search-instructions ul {
-  margin: 10px 0 0 0;
-  padding-left: 20px;
+  margin: 0;
+  padding-left: 18px;
 }
 
 .search-instructions li {
-  margin-bottom: 5px;
-  font-size: 13px;
-  color: #666;
+  margin-bottom: 4px;
+  color: #555;
 }
 
 /* Resultados individuales */
 .result-item {
   background: white;
-  border: 2px solid #e0e0e0;
+  border: 1.5px solid #e0e0e0;
   border-radius: 6px;
-  padding: 12px;
-  margin-bottom: 8px;
+  padding: 10px;
+  margin-bottom: 6px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .result-item:hover {
-  border-color: #3388ff;
-  background: #f8fbff;
+  border-color: #2d5016;
+  background: #f0f7f0;
 }
 
 .result-item.selected {
-  border-color: #3388ff;
-  background: #e8f4ff;
+  border-color: #2d5016;
+  background: #e8f5e9;
 }
 
 .result-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .result-capa {
-  font-weight: 500;
+  font-weight: 600;
   color: #333;
-  font-size: 14px;
+  font-size: 0.82rem;
 }
 
 .result-type {
   background: #666;
   color: white;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.68rem;
   text-transform: uppercase;
 }
 
 .result-properties {
-  font-size: 13px;
+  font-size: 0.78rem;
 }
 
 .result-prop {
-  margin-bottom: 3px;
-  color: #666;
+  margin-bottom: 2px;
+  color: #555;
 }
 
 .result-more {
-  color: #3388ff;
-  font-size: 12px;
+  color: #2d5016;
+  font-size: 0.72rem;
   font-style: italic;
+  margin-top: 2px;
 }
-
-/* Indicador de resultados en el mapa */
-.search-results-indicator {
-  position: absolute;
-  top: 100px;
-  left: 10px;
-  z-index: 1000;
-  background: #3388ff;
-  color: white;
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.clear-search-btn-map {
-  background: rgba(255,255,255,0.2);
-  border: none;
-  color: white;
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-/* src/styles/SidePanel.css - AÑADIR AL FINAL */
 
 /* ============================================
-   MEJORAS MOBILE-FIRST
+   SCROLLBAR personalizado
    ============================================ */
+.panel-content::-webkit-scrollbar,
+.layers-list::-webkit-scrollbar,
+.search-results::-webkit-scrollbar {
+  width: 5px;
+}
 
+.panel-content::-webkit-scrollbar-track,
+.layers-list::-webkit-scrollbar-track,
+.search-results::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.panel-content::-webkit-scrollbar-thumb,
+.layers-list::-webkit-scrollbar-thumb,
+.search-results::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 3px;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover,
+.layers-list::-webkit-scrollbar-thumb:hover,
+.search-results::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
 @media (max-width: 768px) {
-  /* Panel ocupa toda la pantalla en móvil */
   .side-panel {
-    width: 100%;
+    width: 100vw;
     max-width: 100vw;
-    height: 100vh;
-    top: 0;
     border-right: none;
   }
 
-  .side-panel.closed {
-    transform: translateX(-100%);
+  /* En móvil cuando está abierto: el toggle está en la esquina superior derecha */
+  .panel-toggle.open {
+    left: auto;
+    right: 12px;
+    top: 12px;
+    transform: none;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
   }
 
-  /* Botón toggle más grande y accesible */
-  .panel-toggle {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    bottom: auto;
-    top: 16px;
-    left: 16px;
-    font-size: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  /* En móvil cuando está cerrado: en el borde izquierdo, centrado verticalmente */
+  .panel-toggle:not(.open) {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 0 8px 8px 0;
+    width: 24px;
+    height: 56px;
   }
 
-  .side-panel.open + .panel-toggle {
-    left: calc(100vw - 64px);
-  }
-
-  /* Header más compacto */
   .panel-header {
     padding: 1rem;
   }
 
   .panel-header h2 {
-    font-size: 1.2rem;
-  }
-
-  .panel-header p {
-    font-size: 0.8rem;
-  }
-
-  /* Tabs con iconos más grandes */
-  .panel-tabs {
-    padding: 0.3rem;
+    font-size: 1.1rem;
   }
 
   .tab-btn {
-    flex-direction: column;
+    font-size: 0.72rem;
     padding: 0.6rem 0.3rem;
-    gap: 4px;
-    font-size: 0.7rem;
   }
 
-  .tab-btn svg,
-  .tab-btn::before {
-    font-size: 1.2rem;
-  }
-
-  /* Contenido con mejor espaciado táctil */
   .panel-content {
-    padding: 1rem;
-    height: calc(100vh - 160px);
+    padding: 0.875rem;
   }
 
-  .section h3 {
-    font-size: 0.95rem;
-    margin-bottom: 0.75rem;
-  }
-
-  /* Elementos de lista más grandes para tocar */
   .layer-checkbox {
-    padding: 0.75rem;
-    min-height: 48px;
+    padding: 0.65rem 0.6rem;
+    min-height: 44px;
   }
 
   .layer-checkbox input {
-    width: 20px;
-    height: 20px;
-    margin-right: 1rem;
+    width: 18px;
+    height: 18px;
   }
 
-  .layer-name {
-    font-size: 0.95rem;
-  }
-
-  /* Campos de búsqueda más grandes */
   .search-input,
   .filter-select {
-    padding: 0.85rem;
     font-size: 16px; /* Evita zoom en iOS */
-    min-height: 48px;
+    min-height: 44px;
   }
 
-  .clear-search-btn {
-    width: 28px;
-    height: 28px;
-    font-size: 18px;
-  }
-
-  /* Resultados de búsqueda */
   .result-item {
-    padding: 1rem;
-    margin-bottom: 0.75rem;
-    min-height: 60px;
-  }
-
-  .result-header {
-    margin-bottom: 0.75rem;
-  }
-
-  .result-capa {
-    font-size: 0.95rem;
-  }
-
-  /* Botones más grandes */
-  .tool-btn,
-  .apply-btn,
-  .calculate-route-btn {
-    padding: 1rem;
-    font-size: 0.95rem;
-    min-height: 48px;
-  }
-
-  /* Overlay cuando el panel está abierto */
-  .side-panel.open::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: -1;
-    display: none;
+    padding: 12px;
+    min-height: 56px;
   }
 }
 
-/* Tablets */
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
 @media (min-width: 769px) and (max-width: 1024px) {
   .side-panel {
-    width: 380px;
+    width: 320px;
   }
 
-  .panel-toggle {
-    left: 380px;
+  .panel-toggle.open {
+    left: 320px;
   }
 
-  .side-panel.closed + .panel-toggle {
+  .panel-toggle:not(.open) {
     left: 0;
   }
 }
 
-/* Desktop grande */
-@media (min-width: 1400px) {
+/* ============================================
+   RESPONSIVE - LANDSCAPE MÓVIL
+   ============================================ */
+@media (max-width: 896px) and (orientation: landscape) {
   .side-panel {
-    width: 420px;
+    width: 55vw;
+    max-width: 380px;
   }
 
-  .panel-content {
-    padding: 1.5rem;
-  }
-
-  .section h3 {
-    font-size: 1.1rem;
+  .panel-toggle.open {
+    left: min(55vw, 380px);
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 0 8px 8px 0;
+    width: 24px;
+    height: 56px;
+    right: auto;
   }
 }

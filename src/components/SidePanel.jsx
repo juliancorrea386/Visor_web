@@ -1,4 +1,4 @@
-// SidePanel.jsx - CON SISTEMA DE RUTAS
+// SidePanel.jsx - CON BOTÓN TOGGLE CORREGIDO
 import { useState } from "react";
 import "../styles/SidePanel.css";
 
@@ -16,7 +16,6 @@ const SidePanel = ({
   filtroCapa,
   setFiltroCapa,
   buscando,
-  // ✅ NUEVO: Props para rutas
   ubicacionUsuario,
   rutaActiva,
   modoTransporte,
@@ -28,14 +27,7 @@ const SidePanel = ({
 
   return (
     <>
-      <button
-        className={`panel-toggle ${isPanelOpen ? "open" : ""}`}
-        onClick={() => setIsPanelOpen(!isPanelOpen)}
-        style={{ left: isPanelOpen ? "350px" : "0" }}
-      >
-        {isPanelOpen ? "◀" : "▶"}
-      </button>
-
+      {/* Panel lateral */}
       <div className={`side-panel ${isPanelOpen ? "open" : "closed"}`}>
         <div className="panel-header">
           <h2>ETCR Agua Bonita</h2>
@@ -214,13 +206,12 @@ const SidePanel = ({
             </div>
           )}
 
-          {/* ✅ TAB 3: RUTAS - NUEVO */}
+          {/* TAB 3: RUTAS */}
           {activeTab === "rutas" && (
             <div className="tab-content">
               <div className="section">
                 <h3>🧭 Navegación y Rutas</h3>
                 
-                {/* Estado de ubicación */}
                 <div style={{
                   padding: "12px",
                   background: ubicacionUsuario ? "#dcfce7" : "#fef3c7",
@@ -230,9 +221,7 @@ const SidePanel = ({
                 }}>
                   {ubicacionUsuario ? (
                     <>
-                      <div style={{ fontWeight: "bold", marginBottom: "4px" }}>
-                        ✅ Ubicación activa
-                      </div>
+                      <div style={{ fontWeight: "bold", marginBottom: "4px" }}>✅ Ubicación activa</div>
                       <div style={{ fontSize: "12px", color: "#166534" }}>
                         Lat: {ubicacionUsuario.lat.toFixed(6)}<br/>
                         Lng: {ubicacionUsuario.lng.toFixed(6)}
@@ -240,9 +229,7 @@ const SidePanel = ({
                     </>
                   ) : (
                     <>
-                      <div style={{ fontWeight: "bold", marginBottom: "4px" }}>
-                        📍 Ubicación inactiva
-                      </div>
+                      <div style={{ fontWeight: "bold", marginBottom: "4px" }}>📍 Ubicación inactiva</div>
                       <div style={{ fontSize: "12px", color: "#92400e" }}>
                         Presiona el botón "📍 Mi Ubicación" en el mapa para activar tu GPS
                       </div>
@@ -250,94 +237,44 @@ const SidePanel = ({
                   )}
                 </div>
 
-                {/* Selector de modo de transporte */}
                 <div style={{ marginBottom: "16px" }}>
-                  <label style={{ 
-                    display: "block", 
-                    fontWeight: "bold", 
-                    marginBottom: "8px",
-                    fontSize: "14px"
-                  }}>
+                  <label style={{ display: "block", fontWeight: "bold", marginBottom: "8px", fontSize: "14px" }}>
                     Modo de transporte:
                   </label>
                   <div style={{ display: "flex", gap: "8px" }}>
-                    <button
-                      onClick={() => setModoTransporte('foot')}
-                      style={{
-                        flex: 1,
-                        padding: "10px",
-                        background: modoTransporte === 'foot' ? "#2563eb" : "#e5e7eb",
-                        color: modoTransporte === 'foot' ? "white" : "#1f2937",
-                        border: "none",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        fontSize: "13px",
-                        fontWeight: "500"
-                      }}
-                    >
-                      🚶 A pie
-                    </button>
-                    <button
-                      onClick={() => setModoTransporte('car')}
-                      style={{
-                        flex: 1,
-                        padding: "10px",
-                        background: modoTransporte === 'car' ? "#2563eb" : "#e5e7eb",
-                        color: modoTransporte === 'car' ? "white" : "#1f2937",
-                        border: "none",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        fontSize: "13px",
-                        fontWeight: "500"
-                      }}
-                    >
-                      🚗 Auto
-                    </button>
-                    <button
-                      onClick={() => setModoTransporte('bike')}
-                      style={{
-                        flex: 1,
-                        padding: "10px",
-                        background: modoTransporte === 'bike' ? "#2563eb" : "#e5e7eb",
-                        color: modoTransporte === 'bike' ? "white" : "#1f2937",
-                        border: "none",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        fontSize: "13px",
-                        fontWeight: "500"
-                      }}
-                    >
-                      🚴 Bici
-                    </button>
+                    {[
+                      { key: 'foot', label: '🚶 A pie' },
+                      { key: 'car', label: '🚗 Auto' },
+                      { key: 'bike', label: '🚴 Bici' },
+                    ].map(({ key, label }) => (
+                      <button
+                        key={key}
+                        onClick={() => setModoTransporte(key)}
+                        style={{
+                          flex: 1,
+                          padding: "10px",
+                          background: modoTransporte === key ? "#2563eb" : "#e5e7eb",
+                          color: modoTransporte === key ? "white" : "#1f2937",
+                          border: "none",
+                          borderRadius: "6px",
+                          cursor: "pointer",
+                          fontSize: "13px",
+                          fontWeight: "500"
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* Información de ruta activa */}
                 {rutaActiva ? (
-                  <div style={{
-                    padding: "12px",
-                    background: "#dbeafe",
-                    borderRadius: "6px",
-                    marginBottom: "16px"
-                  }}>
-                    <div style={{ 
-                      display: "flex", 
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      marginBottom: "8px"
-                    }}>
+                  <div style={{ padding: "12px", background: "#dbeafe", borderRadius: "6px", marginBottom: "16px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
                       <strong style={{ fontSize: "14px" }}>🗺️ Ruta en curso</strong>
                       <button
                         onClick={cerrarRuta}
-                        style={{
-                          background: "#ef4444",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "4px",
-                          padding: "4px 8px",
-                          cursor: "pointer",
-                          fontSize: "12px"
-                        }}
+                        style={{ background: "#ef4444", color: "white", border: "none", borderRadius: "4px", padding: "4px 8px", cursor: "pointer", fontSize: "12px" }}
                       >
                         Cerrar ruta
                       </button>
@@ -347,16 +284,8 @@ const SidePanel = ({
                     </div>
                   </div>
                 ) : (
-                  <div style={{
-                    padding: "12px",
-                    background: "#f3f4f6",
-                    borderRadius: "6px",
-                    fontSize: "13px",
-                    color: "#4b5563"
-                  }}>
-                    <p style={{ margin: "0 0 8px 0", fontWeight: "bold" }}>
-                      📍 Cómo usar las rutas:
-                    </p>
+                  <div style={{ padding: "12px", background: "#f3f4f6", borderRadius: "6px", fontSize: "13px", color: "#4b5563" }}>
+                    <p style={{ margin: "0 0 8px 0", fontWeight: "bold" }}>📍 Cómo usar las rutas:</p>
                     <ol style={{ margin: "0", paddingLeft: "20px" }}>
                       <li>Activa tu ubicación con el botón 📍</li>
                       <li>Selecciona el modo de transporte</li>
@@ -371,6 +300,16 @@ const SidePanel = ({
           )}
         </div>
       </div>
+
+      {/* Botón toggle FUERA del panel, posicionado independientemente */}
+      <button
+        className={`panel-toggle ${isPanelOpen ? "open" : ""}`}
+        onClick={() => setIsPanelOpen(!isPanelOpen)}
+        title={isPanelOpen ? "Cerrar panel" : "Abrir panel"}
+        aria-label={isPanelOpen ? "Cerrar panel" : "Abrir panel"}
+      >
+        {isPanelOpen ? "◀" : "▶"}
+      </button>
     </>
   );
 };

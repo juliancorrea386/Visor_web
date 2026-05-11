@@ -1,4 +1,3 @@
-// MapView.jsx - CON SISTEMA DE RUTAS Y CARRUSEL CORREGIDO
 import React, { useState, useEffect, useRef } from "react";
 import {
   MapContainer,
@@ -8,6 +7,14 @@ import {
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import "leaflet.markercluster/dist/MarkerCluster.css";
+import "leaflet.markercluster/dist/MarkerCluster.Default.css";
+
+
+if (typeof window !== "undefined") {
+  window.L = L;
+}
+import "../utils/leaflet-cluster-init";
 import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
 import "leaflet-routing-machine";
 import { MAP_CENTER, MAP_ZOOM } from "../utils/constants";
@@ -98,6 +105,40 @@ function BotonMiUbicacion({ onUbicacionEncontrada }) {
       <span className="button-icon">📍</span>
       <span className="button-text">Mi Ubicación</span>
     </button>
+  );
+}
+function BotonesZoom() {
+  const map = useMap();
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        bottom: "160px",
+        right: "16px",
+        zIndex: 2000,
+        display: "flex",
+        flexDirection: "column",
+        gap: "4px",
+      }}
+    >
+      <button
+        className="map-control-button zoom-btn"
+        onClick={() => map.zoomIn()}
+        title="Acercar"
+        aria-label="Acercar"
+      >
+        +
+      </button>
+      <button
+        className="map-control-button zoom-btn"
+        onClick={() => map.zoomOut()}
+        title="Alejar"
+        aria-label="Alejar"
+      >
+        −
+      </button>
+    </div>
   );
 }
 
@@ -207,6 +248,105 @@ function ControladorRutas({ rutaActiva, onRutaCerrada }) {
       }
     };
   }, [map, rutaActiva, onRutaCerrada]);
+
+  return null;
+}
+
+// Componente de clustering para puntosCoombuvipaz
+function ClusterCoombuvipaz({ puntos, capaConfig, ubicacionUsuario, crearIconoPersonalizado, crearPopupMural }) {
+  const map = useMap();
+  const clusterRef = useRef(null);
+
+  useEffect(() => {
+    if (!map || !puntos || puntos.length === 0) return;
+
+    // Crear el cluster group
+    const clusterGroup = L.markerClusterGroup({
+      disableClusteringAtZoom: 18,
+      maxClusterRadius: 60,
+      spiderfyOnMaxZoom: true,
+      showCoverageOnHover: false,
+      iconCreateFunction: function (cluster) {
+        const count = cluster.getChildCount();
+        return L.divIcon({
+          html: `<div style="
+            background: ${capaConfig.color};
+            color: white;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+          ">${count}</div>`,
+          className: '',
+          iconSize: [36, 36],
+          iconAnchor: [18, 18],
+        });
+      },
+    });
+
+    puntos.forEach((punto) => {
+      if (!punto) return;
+      const pos = punto.position;
+      if (!pos) return;
+
+      const marker = L.marker(pos, {
+        icon: crearIconoPersonalizado(punto, capaConfig),
+      });
+
+      // Reutilizar la misma lógica de popup que usaba PopupController
+      const esMural = capaConfig.id === 'murales' ||
+        capaConfig.nombre?.toLowerCase().includes('mural') ||
+        punto.properties?.Nom_obra ||
+        punto.properties?.img1;
+
+      let contenido;
+      if (esMural) {
+        contenido = crearPopupMural(punto, capaConfig);
+      } else {
+        const props = punto.properties || {};
+        contenido = `<div style="padding: 8px; max-width: 250px;">`;
+        contenido += `<h4 style="margin: 0 0 8px 0; color: ${capaConfig.color}; border-bottom: 2px solid ${capaConfig.color}; padding-bottom: 4px;">${props.Nombre || capaConfig.nombre}</h4>`;
+
+        Object.entries(props).forEach(([key, value]) => {
+          if (value && key !== 'iconUrl' && key !== 'Nombre') {
+            contenido += `<p style="margin: 4px 0; font-size: 13px;"><strong>${key}:</strong> ${value}</p>`;
+          }
+        });
+
+        if (ubicacionUsuario) {
+          contenido += `
+            <button 
+              onclick="window.crearRutaHacia(${pos[0]}, ${pos[1]})"
+              style="width:100%;margin-top:8px;padding:6px;background:#2563eb;color:white;border:none;border-radius:4px;cursor:pointer;font-size:13px;"
+            >🧭 Cómo llegar aquí</button>
+          `;
+        }
+
+        contenido += `</div>`;
+      }
+
+      marker.bindPopup(contenido, {
+        maxWidth: esMural ? 350 : 250,
+        className: esMural ? 'popup-mural-container' : ''
+      });
+      clusterGroup.addLayer(marker);
+    });
+
+    map.addLayer(clusterGroup);
+    clusterRef.current = clusterGroup;
+
+    return () => {
+      if (clusterRef.current && map) {
+        map.removeLayer(clusterRef.current);
+      }
+    };
+  }, [map, puntos, capaConfig, ubicacionUsuario]);
 
   return null;
 }
@@ -911,6 +1051,7 @@ export default function MapView() {
         zoomControl={false}
         ref={mapRef}
       >
+        <BotonesZoom />
         <BotonVolverInicio />
         <BotonMiUbicacion onUbicacionEncontrada={setUbicacionUsuario} />
 
@@ -952,23 +1093,16 @@ export default function MapView() {
           capa.tipo === "punto" &&
           capasActivas[capa.id] &&
           Array.isArray(puntosCargados[capa.id]) &&
-          puntosCargados[capa.id].map((punto, index) => {
-            if (!punto) return null;
-            const pos = punto.position && punto.position.length === 2
-              ? punto.position
-              : punto.feature?.geometry?.coordinates
-                ? [punto.feature.geometry.coordinates[1], punto.feature.geometry.coordinates[0]]
-                : null;
-            if (!pos) return null;
-
-            return (
-              <PopupController
-                key={`${capa.id}-${index}`}
-                punto={punto}
-                capaConfig={capa}
-              />
-            );
-          })
+          puntosCargados[capa.id].length > 0 && (
+            <ClusterCoombuvipaz
+              key={capa.id}
+              puntos={puntosCargados[capa.id]}
+              capaConfig={capa}
+              ubicacionUsuario={ubicacionUsuario}
+              crearIconoPersonalizado={crearIconoPersonalizado}
+              crearPopupMural={crearPopupMural}
+            />
+          )
         )}
       </MapContainer>
       {cargando && <div className="loading-indicator"><div className="loading-spinner" />Cargando capas...</div>}

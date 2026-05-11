@@ -1,4 +1,6 @@
 export const capasConfig = [
+
+  // ─── 1. POLÍGONOS BASE (más abajo en el stack) ───────────────────────────────
   {
     id: 'limitepredio',
     nombre: 'Límites del Predio',
@@ -14,55 +16,6 @@ export const capasConfig = [
       opacity: 0.9,
       dashArray: '10, 5',
       className: 'limite-predio'
-    }
-  },
-  {
-    id: 'drenajes',
-    nombre: 'Ríos y Quebradas',
-    url: '/capas/drenajes.geojson',
-    color: '#1abc9c',
-    activaPorDefecto: false,
-    tipo: 'linea',
-    estilo: {
-      color: '#16a085',
-      weight: 4,
-      opacity: 0.7,
-      dashArray: null,
-      className: 'rio'
-    }
-  },
-  {
-    id: 'siembras',
-    nombre: 'Zonas de Siembra',
-    url: '/capas/siembras.geojson',
-    color: '#2ecc71',
-    activaPorDefecto: false,
-    tipo: 'poligono',
-    estilo: {
-      fillColor: '#2ecc71',
-      fillOpacity: 0.3,
-      color: '#27ae60',
-      weight: 2,
-      opacity: 0.7,
-      dashArray: null,
-      className: 'siembra'
-    }
-  },
-  {
-    id: 'hmp_produccion',
-    nombre: 'Zona de Producción',
-    url: '/capas/hmp_produccion.geojson',
-    color: '#e67e22',
-    activaPorDefecto: false,
-    tipo: 'poligono',
-    estilo: {
-      fillColor: '#e67e22',
-      fillOpacity: 0.25,
-      color: '#d35400',
-      weight: 2,
-      opacity: 0.8,
-      dashArray: null,
-      className: 'hmp-produccion'
     }
   },
   {
@@ -83,33 +36,37 @@ export const capasConfig = [
     }
   },
   {
-    id: 'rutaturistica',
-    nombre: 'Ruta Turística',
-    url: '/capas/rutaturistica.geojson',
-    color: '#e74c3c',
-    activaPorDefecto: true,
-    tipo: 'linea',
+    id: 'hmp_produccion',
+    nombre: 'Zona de Producción',
+    url: '/capas/hmp_produccion.geojson',
+    color: '#e67e22',
+    activaPorDefecto: false,
+    tipo: 'poligono',
     estilo: {
-      color: '#c0392b',
-      weight: 5,
+      fillColor: '#e67e22',
+      fillOpacity: 0.25,
+      color: '#d35400',
+      weight: 2,
       opacity: 0.8,
-      dashArray: '15, 10',
-      className: 'ruta-turistica'
+      dashArray: null,
+      className: 'hmp-produccion'
     }
   },
   {
-    id: 'cerramientos',
-    nombre: 'Cerramientos',
-    url: '/capas/cerramientos.geojson',
-    color: '#7f8c8d',
+    id: 'siembras',
+    nombre: 'Zonas de Siembra',
+    url: '/capas/siembras.geojson',
+    color: '#2ecc71',
     activaPorDefecto: false,
-    tipo: 'linea',
+    tipo: 'poligono',
     estilo: {
-      color: '#95a5a6',
+      fillColor: '#2ecc71',
+      fillOpacity: 0.3,
+      color: '#27ae60',
       weight: 2,
       opacity: 0.7,
-      dashArray: '8, 4',
-      className: 'cerramiento'
+      dashArray: null,
+      className: 'siembra'
     }
   },
   {
@@ -146,19 +103,21 @@ export const capasConfig = [
       className: 'vivero'
     }
   },
+
+  // ─── 2. LÍNEAS (encima de los polígonos) ─────────────────────────────────────
   {
-    id: 'senderon_ecologico',
-    nombre: 'Sendero Ecológico',
-    url: '/capas/senderon_ecologico.geojson',
-    color: '#63d651',
+    id: 'drenajes',
+    nombre: 'Ríos y Quebradas',
+    url: '/capas/drenajes.geojson',
+    color: '#1abc9c',
     activaPorDefecto: false,
     tipo: 'linea',
     estilo: {
-      color: '#63d651',
-      weight: 5,
-      opacity: 0.8,
-      dashArray: '15, 10',
-      className: 'ruta-turistica'
+      color: '#16a085',
+      weight: 4,
+      opacity: 0.7,
+      dashArray: null,
+      className: 'rio'
     }
   },
   {
@@ -171,6 +130,21 @@ export const capasConfig = [
     estilo: {
       color: '#a2a3a2',
       weight: 3,
+      opacity: 0.7,
+      dashArray: '8, 4',
+      className: 'cerramiento'
+    }
+  },
+  {
+    id: 'cerramientos',
+    nombre: 'Cerramientos',
+    url: '/capas/cerramientos.geojson',
+    color: '#7f8c8d',
+    activaPorDefecto: false,
+    tipo: 'linea',
+    estilo: {
+      color: '#95a5a6',
+      weight: 2,
       opacity: 0.7,
       dashArray: '8, 4',
       className: 'cerramiento'
@@ -191,8 +165,39 @@ export const capasConfig = [
       className: 'cerramiento'
     }
   },
-  // CAPAS DE PUNTOS CON ÍCONOS PERSONALIZADOS
- {
+  {
+    id: 'senderon_ecologico',
+    nombre: 'Sendero Ecológico',
+    url: '/capas/senderon_ecologico.geojson',
+    color: '#63d651',
+    activaPorDefecto: false,
+    tipo: 'linea',
+    estilo: {
+      color: '#63d651',
+      weight: 5,
+      opacity: 0.8,
+      dashArray: '15, 10',
+      className: 'ruta-turistica'
+    }
+  },
+  {
+    id: 'rutaturistica',
+    nombre: 'Ruta Turística',
+    url: '/capas/rutaturistica.geojson',
+    color: '#e74c3c',
+    activaPorDefecto: true,
+    tipo: 'linea',
+    estilo: {
+      color: '#c0392b',
+      weight: 5,
+      opacity: 0.8,
+      dashArray: '15, 10',
+      className: 'ruta-turistica'
+    }
+  },
+
+  // ─── 3. PUNTOS (siempre encima de todo) ──────────────────────────────────────
+  {
     id: 'puntosCoombuvipaz',
     nombre: 'Puntos Coombuvipaz',
     url: '/capas/puntosCoombuvipaz.geojson',
@@ -209,4 +214,4 @@ export const capasConfig = [
     tipo: 'punto',
   },
 
-]; 
+];

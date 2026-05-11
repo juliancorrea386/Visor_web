@@ -13,6 +13,18 @@
   font-family: inherit !important;
 }
 
+.zoom-btn {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
 /* Controles personalizados */
 .leaflet-control-container {
   position: relative;
